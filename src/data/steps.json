@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "icon": "calendar-check",
+      "title": "Book online",
+      "content": "Pick a time on Jane. You'll get an email confirmation."
+    },
+    {
+      "icon": "car",
+      "title": "I come to you",
+      "content": "I arrive up to 10 minutes early to set up. Have your questions and documents ready."
+    },
+    {
+      "icon": "credit-card",
+      "title": "Pay your way",
+      "content": "E-transfer (preferred), cash or credit card."
+    },
+    {
+      "icon": "receipt",
+      "title": "Claim insurance",
+      "content": "Your receipt is emailed to you to send to your insurer."
+    }
+  ]
+}

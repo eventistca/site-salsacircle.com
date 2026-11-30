@@ -1,34 +1,85 @@
 ---
 
-import Image from "astro/components/Image.astro"
-import hero_screens from "../assets/theme-images/hero-screens.png"
+import { Image } from 'astro:assets'
+import Icon from './Icon.astro'
+import { contentImage, md, mdInline, telLink } from '../lib/site'
+import type homeData from '../data/home.json'
+import type settingsData from '../data/settings.json'
 
-const { settings, title, content } = Astro.props
+interface Props {
+  home: typeof homeData
+  settings: typeof settingsData
+}
+
+const { home, settings } = Astro.props
 
 ---
 
-<section class="bs-container py-6 flex flex-col lg:flex-row items-center">
+<!-- Fills the screen below the 5rem header, and grows instead of cutting off on short screens -->
+<section class="bs-container min-h-[calc(100svh-5rem)] grid lg:grid-cols-[1fr_1.05fr] content-center items-center gap-9 lg:gap-16 pt-5 pb-11 lg:py-12">
 
   <!-- Content -->
-  <div class="flex flex-col gap-6 lg:max-w-lg w-full py-16">
+  <div class="flex flex-col gap-5 sm:gap-6 lg:max-w-xl">
 
-    <!-- Title -->
-    <h1 class="bs-h1" set:html={ title } />
+    <span class="self-start inline-flex items-center gap-2.5 rounded-full bg-bs-surface-0 border border-bs-surface-3 px-4 py-1.5 text-sm font-semibold text-brand shadow-sm">
+      <span class="relative flex h-2 w-2" aria-hidden="true">
+        <span class="absolute inline-flex h-full w-full rounded-full bg-brand opacity-60 motion-safe:animate-ping"></span>
+        <span class="relative h-2 w-2 rounded-full bg-brand"></span>
+      </span>
+      { home.hero_eyebrow }
+    </span>
 
-    <!-- Content -->
-    <div class="bs-body-text xl:text-xl flex flex-col gap-4 [&_p]:last:text-bs-foreground-dark" set:html={ content } />
+    <h1 class="bs-h1 bs-swoosh lg:!text-7xl" set:html={ mdInline(home.hero_title) } />
 
-    <!-- CTA -->
-    <button type="button" class="bs-btn self-start bs-mt-sm" onclick="demo.showModal()">
-      { settings.demo.cta }
-    </button>
+    <div class="bs-body-text bs-rich text-muted sm:text-lg xl:text-xl" set:html={ md(home.hero_content) } />
+
+    <!-- Side by side at equal widths on phones -->
+    <div class="grid grid-cols-2 gap-3 pt-2 sm:flex sm:items-center">
+      <a class="bs-btn sm:text-lg !px-3 sm:!px-8 !py-4 shadow-lg shadow-brand/25" href={ settings.booking_url }>{ settings.booking_cta }</a>
+      <a class="bs-btn-quiet inline-flex justify-center items-center gap-2 whitespace-nowrap max-sm:text-[15px] !px-3 sm:!px-5 !py-4" href={ telLink(settings.phone) }>
+        <Icon name="phone" size={ 18 } class="text-brand" />
+        { settings.phone }
+      </a>
+    </div>
 
   </div>
 
-  <!-- Image -->
-  <figure class="flex place-content-center -mt-20 lg:mt-0">
+  <!-- Photo with floating cards -->
+  <figure class="relative isolate mx-auto w-full max-w-xl lg:max-w-none">
 
-    <Image src={ hero_screens } format="avif" quality="high" alt="Screens showing phone, tablet and desktop views of our website" loading="eager" />
+    <!-- Logo swoosh and dots -->
+    <svg class="hidden lg:block absolute -top-[4.5rem] left-[6%] w-[70%] text-brand -z-10" viewBox="0 0 400 80" aria-hidden="true">
+      <path d="M4 78 Q 190 -6 380 10 A 13 13 0 0 1 377 36 Q 200 24 4 78 Z" fill="currentColor" />
+    </svg>
+    <div class="hidden sm:block absolute -bottom-8 -left-8 h-32 w-44 -z-10 opacity-50 bg-[radial-gradient(var(--color-brand)_1.6px,transparent_1.6px)] [background-size:14px_14px]" aria-hidden="true"></div>
+
+    <Image
+      src={ contentImage(home.hero_image) }
+      alt={ home.hero_image_alt }
+      widths={[ 640, 960, 1280 ]}
+      sizes="(min-width: 1024px) 50vw, 92vw"
+      class="w-full aspect-[16/10] sm:aspect-[5/4] lg:max-h-[68svh] object-cover rounded-3xl shadow-2xl shadow-navy/20"
+      loading="eager"
+      fetchpriority="high"
+    />
+
+    <!-- Physiotherapist -->
+    <figcaption class="absolute -bottom-7 left-3 sm:-left-6 flex items-center gap-3 bg-bs-surface-0 rounded-2xl shadow-xl shadow-navy/10 py-2.5 ps-2.5 pe-5">
+      <Image src={ contentImage(home.quote_image) } alt="" width={ 96 } height={ 96 } class="h-12 w-12 rounded-full object-cover object-top" />
+      <span class="flex flex-col leading-tight">
+        <span class="font-semibold">{ home.quote_cite }</span>
+        <span class="text-xs text-muted">{ home.quote_role }</span>
+      </span>
+    </figcaption>
+
+    <!-- Mobile (hidden on phones, where the photo is small and the hero text already says it) -->
+    <div class="hidden sm:flex absolute top-5 right-3 sm:-right-6 items-center gap-3 bg-bs-surface-0 rounded-2xl shadow-xl shadow-navy/10 py-2.5 ps-2.5 pe-5">
+      <span class="grid place-items-center h-10 w-10 rounded-full bg-brand text-white"><Icon name="car" size={ 20 } /></span>
+      <span class="flex flex-col leading-tight">
+        <span class="font-semibold text-sm">{ home.hero_badge_title }</span>
+        <span class="text-xs text-muted">{ home.hero_badge_text }</span>
+      </span>
+    </div>
 
   </figure>
 

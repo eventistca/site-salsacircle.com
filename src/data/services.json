@@ -1,30 +1,60 @@
-[
-  {
-    "title": "We create timeless visual identities for modern brands.",
-    "content": "<strong>Great companies are built on their ability to adapt and grow.</strong> We create brands that will adapt and flourish no matter where the market takes you.",
-    "cta": "Call us about branding",
-    "image": "/content-images/blackspike-wallpaper-01.avif",
-    "image_alt": ""
-  },
-  {
-    "title": "We design websites that drive conversions and delight users.",
-    "content": "<strong>Experts in imagining future interfaces and experiences.</strong> From UX to creative to analytics, we are there every step of the way.",
-    "cta": "Book a website review call",
-    "image": "/content-images/blackspike-wallpaper-02.avif",
-    "image_alt": ""
-  },
-  {
-    "title": "Design across all dimensions",
-    "content": "<strong>Outstanding 3D design and concepts.</strong> We provide top-of-the-line 3D modelling services delivered by our skilled team of 3D artists.",
-    "cta": "Our 3D Services",
-    "image": "/content-images/blackspike-wallpaper-03.avif",
-    "image_alt": ""
-  },
-  {
-    "title": "Apps for all devices and seasons",
-    "content": "<strong>We help companies supercharge their apps by providing world-class, effective design.</strong> Best practice design processes for your products",
-    "cta": "Arrange an app demo",
-    "image": "/content-images/blackspike-wallpaper-04.avif",
-    "image_alt": ""
-  }
-]
+{
+  "items": [
+    {
+      "icon": "bone",
+      "title": "Musculoskeletal Injuries",
+      "content": "Joints, bones, ligaments and tendons, new or long-standing. Blood flow restriction training.",
+      "image": "/src/assets/images/shoulder-assessment.webp",
+      "image_alt": "Physiotherapist assessing a client's shoulder"
+    },
+    {
+      "icon": "footprints",
+      "title": "Mobility, Balance & Falls",
+      "content": "Strength and mobility, gait aids, home modifications and pendant alarms.",
+      "image": "/src/assets/images/band-exercise.webp",
+      "image_alt": "Client doing a resistance band exercise at home"
+    },
+    {
+      "icon": "stethoscope",
+      "title": "Pre & Post Op",
+      "content": "Surgical options, a look at your imaging, and a clear plan back to work or sport.",
+      "image": "/src/assets/images/knee-on-bed.webp",
+      "image_alt": "Person sitting on a bed holding their knee after surgery"
+    },
+    {
+      "icon": "activity",
+      "title": "Neuromuscular",
+      "content": "Exercises and lifestyle changes to keep function with MS, ALS and more.",
+      "image": "/src/assets/images/dumbbell-exercise-2.webp",
+      "image_alt": "Client lifting light dumbbells with Eddy's guidance"
+    },
+    {
+      "icon": "brain",
+      "title": "Concussion",
+      "content": "Evidence-based assessment and treatment, with return to work and school plans.",
+      "image": "/src/assets/images/headache.webp",
+      "image_alt": "Man sitting on a bed holding his head after a concussion"
+    },
+    {
+      "icon": "rotate-3d",
+      "title": "Vestibular",
+      "content": "Vertigo, BPPV and dizziness when rolling over in bed or bending down.",
+      "image": "/src/assets/images/back-pain-bed.webp",
+      "image_alt": "Woman sitting on the edge of her bed feeling dizzy"
+    },
+    {
+      "icon": "trophy",
+      "title": "Sports Physio",
+      "content": "Event prep, care during or after competition, and team care with chiro and naturopathic doctors.",
+      "image": "/src/assets/images/cyclist-knee.webp",
+      "image_alt": "Cyclist holding their knee"
+    },
+    {
+      "icon": "presentation",
+      "title": "Workshops & Seminars",
+      "content": "Injury prevention and performance talks for workplaces, teams and clubs.",
+      "image": "/src/assets/images/on-the-road.webp",
+      "image_alt": "Car driving down a snowy country road to a client"
+    }
+  ]
+}

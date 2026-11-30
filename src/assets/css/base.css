@@ -2,11 +2,11 @@
 @reference "./global.css";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 2em;
 }
 
 body {
-  @apply bg-bs-surface-1 text-bs-foreground-light font-body selection:text-black selection:bg-amber-300;
+  @apply bg-bs-surface-1 text-ink font-body selection:text-white selection:bg-brand;
 }

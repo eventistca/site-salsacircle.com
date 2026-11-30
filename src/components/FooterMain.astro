@@ -1,84 +1,65 @@
 ---
 
-import Logo from '../assets/theme-images/logo.svg'
+import { Image } from 'astro:assets'
+import logo from '../assets/brand/logo-white.png'
+import { href, telLink } from '../lib/site'
+import type settingsData from '../data/settings.json'
+
+interface Props {
+  settings: typeof settingsData
+}
 
 const { settings } = Astro.props
 
 ---
 
-<footer class="@container bs-container my-24 font-semibold text-bs-foreground-dark [&_a]:hover:text-bs-foreground-light [&_a]:transition-color [&_a]:duration-150" id="contact">
+<footer class="border-t border-bs-surface-3/70 pt-16 lg:pt-24 pb-10 font-semibold" id="contact">
+
+  <div class="@container bs-container">
 
   <!-- Wrapper -->
-  <div class="bg-bs-surface-2 p-6 md:p-16 rounded-xl grid md:grid-cols-2 gap-8">
+  <div class="bg-navy text-white p-6 md:p-16 rounded-xl grid md:grid-cols-2 gap-10 [&_a]:transition-colors [&_a]:duration-150">
 
-      <!-- Left col -->
-      <div class="w-max flex flex-col gap-8 md:gap-0 justify-between text-bs-foreground-light">
+    <!-- Left col -->
+    <div class="flex flex-col gap-6 items-start">
 
-        <!-- Logo -->
-        <a class="flex group" href="#top" aria-label="Back to top">
+      <a class="flex" href="#top" aria-label="Back to top">
+        <Image src={ logo } alt="Eddy's Mobile Physio" width={ 440 } class="h-12 w-auto" />
+      </a>
 
-          <Logo class="group-hover:-rotate-180 group-hover:scale-80 transition-transform ease-bs-spring duration-1000" height="48" width="48" />
+      <h2 class="bs-h3">Still undecided?</h2>
 
-        </a>
+      <p class="font-normal text-white/75 max-w-md">{ settings.service_area } { settings.availability }</p>
 
-        <!-- CTA title -->
-        <h2 class="bs-h3">{ settings.demo.title  }</h2>
+      <a class="bs-btn !bg-white !text-navy hover:!bg-brand-soft" href={ settings.booking_url }>{ settings.booking_cta }</a>
 
-        <!-- CTA Button -->
-        <button type="button" class="min-w-32 bs-btn block bg-bs-surface-3" onclick="demo.showModal()">
-          { settings.demo.cta }
-        </button>
+    </div>
 
+    <!-- Right col -->
+    <div class="flex flex-col sm:flex-row gap-10 md:gap-16 md:justify-end">
+
+      <!-- Contact -->
+      <div class="flex flex-col gap-3">
+        <h3 class="bs-eyebrow !text-brand-soft">Contact me</h3>
+        <a class="text-lg hover:text-brand-soft" href={ telLink(settings.phone) }>{ settings.phone }</a>
+        <a class="text-lg hover:text-brand-soft break-all" href={ `mailto:${settings.email}` }>{ settings.email }</a>
       </div>
 
-      <!-- Right col -->
-      <div class="flex gap-10 md:gap-2 lg:gap-20 md:justify-end [&_a]:block md:[&_a]:px-5 [&_a]:py-2">
+      <!-- Nav -->
+      <nav class="flex flex-col gap-3" aria-label="Footer">
+        <h3 class="bs-eyebrow !text-brand-soft">Explore</h3>
+        { settings.nav.map( item =>
+          <a class="text-white/85 hover:text-white" href={ href(item.link) }>{ item.title }</a>
+        )}
+      </nav>
 
-        <!-- Nav -->
-        <nav class="flex flex-col">
-
-          { settings.nav.sort((a,b) => a.title.localeCompare(b.title)).map( item =>
-
-            <a href={ item.link }>
-              { item.title }
-            </a>
-
-          )}
-
-        </nav>
-
-        <!-- Social links -->
-        <nav class="flex flex-col">
-
-          { settings.social_links.sort((a,b) => a.title.localeCompare(b.title)).map( item =>
-
-            <a href={ item.link }>
-              { item.title }
-            </a>
-
-          )}
-
-        </nav>
-
-      </div>
+    </div>
 
   </div>
 
+  <!-- Colophon. Theme: blackspike astro landing page, CC BY 4.0, https://github.com/blackspike/blackspike-astro-landing-page -->
+  <p class="pt-8 text-center text-xs text-muted font-normal">© { new Date().getFullYear() } Eddy's Mobile Physio</p>
 
-  <!-- Colophon -->
-  <aside class="bs-container">
-
-      <nav class="flex gap-4 justify-center pt-16 md:pt-24 text-xs">
-
-        <!-- Copyright/Date -->
-        <a href="https://blackspike.com/">by blackspike.com</a>
-
-        <!-- Credits -->
-        <a href="/credits">about / credits</a>
-
-      </nav>
-
-  </aside>
+  </div>
 
 </footer>
-

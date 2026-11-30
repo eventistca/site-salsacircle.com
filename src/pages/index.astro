@@ -2,73 +2,116 @@
 
 import Layout from "../layouts/Layout.astro"
 
-import CaseStudiesSection from "../components/CaseStudiesSection.astro"
-import ClientsSection from "../components/ClientsSection.astro"
+import AboutSection from "../components/AboutSection.astro"
+import AreaMapSection from "../components/AreaMapSection.astro"
+import Band from "../components/Band.astro"
+import BlogSection from "../components/BlogSection.astro"
+import ConditionsSection from "../components/ConditionsSection.astro"
+import CtaSection from "../components/CtaSection.astro"
 import FaqSection from "../components/FaqSection.astro"
-import ServicesCarousel from "../components/ServicesCarousel.astro"
 import HeroSection from "../components/HeroSection.astro"
-import NewsletterSection from "../components/NewsletterSection.astro"
-import PricingSection from "../components/PricingSection.astro"
+import HighlightsSection from "../components/HighlightsSection.astro"
 import QuoteSection from "../components/QuoteSection.astro"
+import ServicesCarousel from "../components/ServicesCarousel.astro"
+import StepsSection from "../components/StepsSection.astro"
 import TestimonialsSection from "../components/TestimonialsSection.astro"
+import TreatmentsSection from "../components/TreatmentsSection.astro"
 
-import caseStudies from "../data/case_studies.json"
-import clients from "../data/clients.json"
 import faq from "../data/faq.json"
-import services from "../data/services.json"
 import home from "../data/home.json"
-import pricing from "../data/pricing.json"
-import global_settings from "../data/global_settings.json"
-import newsletter from "../data/newsletter.json"
+import services from "../data/services.json"
+import settings from "../data/settings.json"
+import steps from "../data/steps.json"
 import testimonials from "../data/testimonials.json"
+import treatments from "../data/treatments.json"
+
+import { getPublishedPosts } from "../lib/blog"
+import { serviceArea } from "../lib/serviceArea"
+import { href, md } from "../lib/site"
+
+const latestPosts = (await getPublishedPosts()).slice(0, 3)
+
+const siteUrl = new URL(href('/'), Astro.site).href
+
+// What Google shows for local searches like "physiotherapy Guelph".
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'Physiotherapy',
+  name: "Eddy's Mobile Physio",
+  description: settings.description,
+  url: siteUrl,
+  telephone: `+1-${settings.phone}`,
+  email: settings.email,
+  image: new URL(href('/social.jpg'), Astro.site).href,
+  areaServed: [ serviceArea.home, ...serviceArea.towns ].map( town => ({ '@type': 'City', name: `${town.name}, Ontario` })),
+  employee: { '@type': 'Person', name: settings.author, jobTitle: 'Registered Physiotherapist', honorificSuffix: 'MScPT' },
+  makesOffer: services.items.map( service => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: service.title } })),
+}
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.items.map( item => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: md(item.answer) },
+  })),
+}
 
 ---
 
-<Layout title={ global_settings.title }>
+<Layout>
 
-  <HeroSection
-    content={ home.hero_content }
-    settings={ global_settings }
-    title={ home.hero_title }
-  />
+  <script slot="head" type="application/ld+json" set:html={ JSON.stringify(business) } />
+  <script slot="head" type="application/ld+json" set:html={ JSON.stringify(faqPage) } />
 
-  <ServicesCarousel
-    services={ services }
-    title={ home.services_title }
-  />
+  <HeroSection home={ home } settings={ settings } />
 
-  <ClientsSection
-    clients={ clients }
-    title={ home.clients_title }
-  />
+  <Band tone="white">
+    <HighlightsSection highlights={ home.highlights } />
+    <ServicesCarousel
+      title={ home.services_title }
+      intro={ home.services_intro }
+      services={ services.items }
+      bookingUrl={ settings.booking_url }
+      bookingCta={ settings.booking_cta }
+    />
+    <ConditionsSection title={ home.conditions_title } conditions={ home.conditions } />
+  </Band>
 
-  <QuoteSection
-    cite={ home.quote_cite }
-    content={ home.quote_content }
-    image={ home.quote_image }
-    role={ home.quote_role }
-  />
+  <Band tone="plain">
+    <AboutSection home={ home } bookingUrl={ settings.booking_url } bookingCta={ settings.booking_cta } />
+    <QuoteSection
+      content={ home.quote_content }
+      image={ home.quote_image }
+      cite={ home.quote_cite }
+      role={ home.quote_role }
+    />
+  </Band>
 
-  <CaseStudiesSection
-    caseStudies={ caseStudies }
-    title={ home.case_studies_title }
-  />
+  <Band tone="white">
+    <TreatmentsSection title={ home.treatments_title } treatments={ treatments.items } />
+  </Band>
 
-  <TestimonialsSection
-    testimonials={ testimonials }
-    title={ home.testimonials_title }
-  />
+  <Band tone="plain">
+    <AreaMapSection title={ home.area_title } content={ home.area_content } />
+    <StepsSection title={ home.steps_title } steps={ steps.items } />
+  </Band>
 
-  <PricingSection
-    pricing={ pricing }
-    title={ home.pricing_title }
-  />
+  <Band tone="white">
+    <FaqSection title={ home.faq_title } faq={ faq.items } settings={ settings } />
+  </Band>
 
-  <FaqSection
-    faq={ faq }
-    title={ home.faq_title }
-  />
+  <Band tone="plain">
+    <TestimonialsSection title={ home.testimonials_title } testimonials={ testimonials.items } />
+  </Band>
 
-  <NewsletterSection newsletter={newsletter} />
+  <Band tone="white">
+    <BlogSection title={ home.blog_title } posts={ latestPosts } />
+  </Band>
+
+  <Band tone="plain">
+    <CtaSection home={ home } settings={ settings } />
+  </Band>
 
 </Layout>

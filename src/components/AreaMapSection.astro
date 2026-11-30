@@ -1,0 +1,77 @@
+---
+
+import Icon from './Icon.astro'
+import { serviceArea } from '../lib/serviceArea'
+
+interface Props {
+  title: string
+  content: string
+}
+
+const { title, content } = Astro.props
+
+const { home, towns } = serviceArea
+
+---
+
+<section class="bs-container bs-mt-lg" id="service-area">
+
+  <div class="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center rounded-2xl bg-navy text-white p-6 md:p-12 overflow-hidden">
+
+    <!-- Text -->
+    <div class="flex flex-col gap-5">
+      <span class="bs-eyebrow !text-brand-soft">Service area</span>
+      <h2 class="bs-h2">{ title }</h2>
+      <p class="text-white/75 bs-body-text md:text-lg">{ content }</p>
+      <ul class="flex flex-wrap gap-2">
+        { [ home, ...towns ].map( town =>
+          <li class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-2 text-sm font-semibold">
+            <Icon name="map-pin" size={ 15 } class="text-brand-soft" />{ town.name }
+          </li>
+        )}
+        <li class="inline-flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-sm font-semibold">
+          <Icon name="video" size={ 15 } />Virtual sessions
+        </li>
+      </ul>
+    </div>
+
+    <!-- Map -->
+    <svg viewBox="0 0 580 520" class="w-full h-auto" role="img" aria-label="Map of the service area around Guelph: Rockwood, Kitchener, Waterloo and Cambridge">
+      <defs>
+        <pattern id="map-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.4" fill="white" fill-opacity="0.12" />
+        </pattern>
+        <radialGradient id="map-reach">
+          <stop offset="0%" stop-color="#3F69CA" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#3F69CA" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <rect width="580" height="520" rx="24" fill="url(#map-dots)" />
+
+      <!-- Reach -->
+      <circle cx={ home.x - 60 } cy={ home.y + 90 } r="270" fill="url(#map-reach)" />
+
+      <!-- Routes from Guelph -->
+      { towns.map( town =>
+        <path d={ `M ${home.x} ${home.y} Q ${(home.x + town.x) / 2 + 30} ${(home.y + town.y) / 2 - 30} ${town.x} ${town.y}` } fill="none" stroke="#CBD3E7" stroke-opacity="0.6" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" />
+      )}
+
+      <!-- Towns -->
+      { towns.map( town =>
+        <g>
+          <circle cx={ town.x } cy={ town.y } r="9" fill="#CBD3E7" />
+          <circle cx={ town.x } cy={ town.y } r="4" fill="#16213D" />
+          <text x={ town.x + town.labelX } y={ town.y + town.labelY } text-anchor={ town.anchor } fill="white" font-size="23" font-weight="600" font-family="var(--font-display)">{ town.name }</text>
+        </g>
+      )}
+
+      <!-- Guelph -->
+      <circle cx={ home.x } cy={ home.y } r="34" fill="#3F69CA" fill-opacity="0.35" class="motion-safe:animate-pulse" />
+      <circle cx={ home.x } cy={ home.y } r="16" fill="#3F69CA" stroke="white" stroke-width="4" />
+      <text x={ home.x } y={ home.y - 46 } text-anchor="middle" fill="white" font-size="30" font-weight="600" font-family="var(--font-display)">{ home.name }</text>
+    </svg>
+
+  </div>
+
+</section>

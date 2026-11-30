@@ -1,0 +1,48 @@
+---
+
+import Icon from './Icon.astro'
+import { md } from '../lib/site'
+import type stepsData from '../data/steps.json'
+
+interface Props {
+  title: string
+  steps: typeof stepsData.items
+}
+
+const { title, steps } = Astro.props
+
+---
+
+<section class="bs-container bs-mt-lg" id="how-it-works">
+
+  <h2 class="bs-h2 text-center">{ title }</h2>
+
+  <div class="relative bs-mt-md">
+
+  <!-- Line joining the steps -->
+  <span class="hidden lg:block absolute top-9 left-[12.5%] right-[12.5%] border-t-2 border-dashed border-brand/30" aria-hidden="true"></span>
+
+  <ol class="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6">
+
+    { steps.map( ( item, index ) =>
+
+      <li class="relative flex flex-col items-center text-center gap-3">
+
+        <span class="relative grid place-items-center h-[4.5rem] w-[4.5rem] rounded-full bg-brand text-white shadow-lg shadow-brand/30 ring-8 ring-bs-surface-1">
+          <Icon name={ item.icon } size={ 30 } />
+          <span class="absolute -top-1 -right-1 grid place-items-center h-7 w-7 rounded-full bg-navy text-white text-xs font-semibold">{ index + 1 }</span>
+        </span>
+
+        <h3 class="font-display font-medium text-xl mt-2">{ item.title }</h3>
+
+        <div class="bs-body-text bs-rich text-muted max-w-64" set:html={ md(item.content) } />
+
+      </li>
+
+    )}
+
+  </ol>
+
+  </div>
+
+</section>

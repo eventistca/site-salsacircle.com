@@ -2,17 +2,36 @@
 @reference "./global.css";
 
 .bs-h1 {
-  @apply font-display font-medium text-balance text-5xl md:text-6xl;
+  @apply font-display font-medium text-balance text-4xl sm:text-5xl md:text-6xl tracking-tight;
 }
 
 .bs-h2 {
-  @apply font-display font-medium text-balance text-3xl md:text-4xl;
+  @apply font-display font-medium text-balance text-3xl md:text-4xl tracking-tight;
 }
 
 .bs-h3 {
   @apply font-display font-medium text-balance text-lg md:text-2xl;
 }
 
+.bs-eyebrow {
+  @apply text-xs uppercase tracking-widest font-semibold text-brand;
+}
+
 .bs-body-text {
   @apply leading-relaxed;
+}
+
+/* Markdown from the content editor */
+.bs-rich {
+  @apply flex flex-col gap-4 [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-4 [&_strong]:font-semibold [&_strong]:text-ink;
+}
+
+/* Blue swoosh under the emphasised words of a heading, echoing the logo */
+.bs-swoosh strong {
+  @apply text-brand font-[inherit];
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 17 C 60 5, 140 0, 198 5 L 196 12 C 140 7, 70 10, 2 17 Z' fill='%23CBD3E7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 0.3em;
+  background-position: 0 100%;
+  padding-bottom: 0.06em;
 }

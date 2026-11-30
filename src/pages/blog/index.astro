@@ -1,0 +1,30 @@
+---
+
+import Layout from "../../layouts/Layout.astro"
+import PostCard from "../../components/PostCard.astro"
+import { getPublishedPosts } from "../../lib/blog"
+
+const posts = await getPublishedPosts()
+
+---
+
+<Layout
+  title="Physiotherapy Tips & Advice from a Guelph Physio"
+  description="Advice from Guelph mobile physiotherapist Eddy Phachanhla on knee pain, low back pain, concussion, dry needling, recovering from surgery and in-home physio."
+>
+
+  <section class="bs-container pt-10 lg:pt-16 pb-16 lg:pb-24">
+
+    <header class="flex flex-col gap-4 max-w-2xl">
+      <span class="bs-eyebrow">Blog</span>
+      <h1 class="bs-h1">Physio tips and advice</h1>
+      <p class="text-muted bs-body-text md:text-lg">Pain, injuries and recovery, from Guelph mobile physiotherapist Eddy Phachanhla, MScPT.</p>
+    </header>
+
+    <div class="bs-mt-md grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      { posts.map( post => <PostCard post={ post } /> )}
+    </div>
+
+  </section>
+
+</Layout>

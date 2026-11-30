@@ -1,29 +1,32 @@
 ---
 
+import { Image } from 'astro:assets'
+import { contentImage, mdInline } from '../lib/site'
+
+interface Props {
+  content: string
+  image: string
+  cite: string
+  role: string
+}
+
 const { content, image, cite, role } = Astro.props
 
 ---
 
 <!-- Quote -->
-<blockquote class="bs-container bs-mt-lg font-display text-3xl md:text-5xl lg:text-6xl flex flex-col gap-6" id="quote">
+<blockquote class="bs-container bs-mt-lg font-display text-3xl md:text-5xl lg:text-6xl flex flex-col gap-8 max-w-6xl" id="quote">
 
-  <!-- Text -->
-  <div set:html={ content } class="text-bs-foreground-dark bs-st-quote [&_strong]:font-normal font-display" />
+  <!-- Text: the bold words light up as they scroll into view -->
+  <p set:html={ mdInline(content) } class="text-muted/70 bs-st-quote text-balance leading-tight [&_strong]:font-medium" />
 
   <!-- Cite -->
   <cite class="not-italic flex gap-4 items-center">
 
-    <img
-      src={ image }
-      class="h-12 w-12 rounded-full"
-      alt=""
-      width="128"
-      height="128"
-      loading="lazy"
-    >
+    <Image src={ contentImage(image) } alt="" width={ 128 } height={ 128 } class="h-14 w-14 rounded-full object-cover object-top ring-4 ring-bs-surface-0" />
 
-    <div class="text-bs-foreground-light bs-h3">
-      { cite } <span class="text-bs-foreground-dark">{ role }</span>
+    <div class="text-ink bs-h3">
+      { cite } <span class="text-muted">{ role }</span>
     </div>
 
   </cite>
@@ -35,13 +38,13 @@ const { content, image, cite, role } = Astro.props
 
 /* Lighten text when scrolling into view */
 
-@keyframes white-text {
-  to { color: var(--color-bs-foreground-light); }
+@keyframes brand-text {
+  to { color: var(--color-brand); }
 }
 
 @supports (animation-timeline: view()) {
   .bs-st-quote strong {
-    animation: white-text linear;
+    animation: brand-text linear;
     animation-timeline: view(20% block);
     animation-fill-mode: forwards;
   }
@@ -49,9 +52,8 @@ const { content, image, cite, role } = Astro.props
 
 @supports (not (animation-timeline: view())) {
   .bs-st-quote strong {
-    color: var(--color-bs-foreground-light)
+    color: var(--color-brand);
   }
 }
 
 </style>
-

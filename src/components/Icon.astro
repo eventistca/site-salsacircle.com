@@ -1,0 +1,20 @@
+---
+
+import { icons } from '../lib/icons'
+
+interface Props {
+  name: string
+  class?: string
+  size?: number
+}
+
+const { name, class: className, size = 24 } = Astro.props
+
+if (!(name in icons)) {
+  throw new Error(`Unknown icon "${name}". Add it to src/lib/icons.ts and to the icon options in public/admin/config.yml.`)
+}
+const Svg = icons[name as keyof typeof icons]
+
+---
+
+<Svg class={ className } width={ size } height={ size } aria-hidden="true" />

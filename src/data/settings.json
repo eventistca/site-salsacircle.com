@@ -1,0 +1,37 @@
+{
+  "title": "In-Home & Mobile Physiotherapy in Guelph | Eddy's Mobile Physio",
+  "description": "In-home mobile physiotherapy in Guelph, Kitchener, Waterloo, Cambridge and Rockwood. Help for back, knee and neck pain, concussion, vertigo and post-op rehab.",
+  "author": "Eddy Phachanhla",
+  "booking_url": "https://eddysmobilephysio.janeapp.com/",
+  "booking_cta": "Book Now",
+  "phone": "226-962-8262",
+  "email": "eddysmobilephysio@gmail.com",
+  "service_area": "Proudly serving Guelph, Kitchener, Waterloo, Cambridge, Rockwood, and surrounding communities.",
+  "availability": "Available early mornings and weekends.",
+  "nav": [
+    {
+      "title": "Services",
+      "link": "/#services"
+    },
+    {
+      "title": "About",
+      "link": "/#about"
+    },
+    {
+      "title": "Treatments",
+      "link": "/#treatments"
+    },
+    {
+      "title": "FAQ",
+      "link": "/#faq"
+    },
+    {
+      "title": "Blog",
+      "link": "/blog/"
+    },
+    {
+      "title": "Contact",
+      "link": "/#contact"
+    }
+  ]
+}

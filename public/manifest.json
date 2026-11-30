@@ -1,32 +1,14 @@
 {
-  "lang": "en",
+  "lang": "en-CA",
   "dir": "ltr",
-  "name": "blackspike astro landing page",
-  "description": "A free Astro landing theme made with Tailwind to help kick start your Astro website.",
-  "short_name": "blackspike astro theme",
-  "theme_color": "#18181B",
+  "name": "Eddy's Mobile Physio",
+  "description": "In-home physiotherapy in Guelph, Kitchener, Waterloo, Cambridge and Rockwood.",
+  "short_name": "Eddy's Physio",
+  "theme_color": "#3F69CA",
+  "background_color": "#F5F7FB",
   "icons": [
-    {
-      "src": "/192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "/512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

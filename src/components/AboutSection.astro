@@ -1,0 +1,58 @@
+---
+
+import { Image } from 'astro:assets'
+import Icon from './Icon.astro'
+import { contentImage, md } from '../lib/site'
+import type homeData from '../data/home.json'
+
+interface Props {
+  home: typeof homeData
+  bookingUrl: string
+  bookingCta: string
+}
+
+const { home, bookingUrl, bookingCta } = Astro.props
+
+---
+
+<section class="@container bs-container bs-mt-lg" id="about">
+
+  <article class="grid @4xl:grid-cols-[2fr_3fr] overflow-hidden rounded-xl bg-gradient-to-br from-brand to-brand-dark p-3 gap-3">
+
+    <!-- Photo: sized by the card, not the other way round -->
+    <div class="relative aspect-[4/5] @4xl:aspect-auto @4xl:min-h-[28rem]">
+      <Image
+        src={ contentImage(home.about_image) }
+        alt={ home.about_image_alt }
+        widths={[ 480, 800 ]}
+        sizes="(min-width: 1024px) 36vw, 92vw"
+        class="absolute inset-0 w-full h-full object-cover object-top rounded-lg"
+      />
+    </div>
+
+    <!-- Content -->
+    <div class="flex flex-col justify-center gap-6 bg-bs-surface-0 rounded-lg p-6 @xl:p-12 @6xl:p-16">
+
+      <header class="flex flex-col gap-3">
+        <span class="bs-eyebrow">{ home.about_eyebrow }</span>
+        <h2 class="bs-h2">{ home.about_title }</h2>
+      </header>
+
+      <div class="bs-body-text bs-rich text-muted md:text-lg text-pretty" set:html={ md(home.about_content) } />
+
+      <ul class="flex flex-wrap gap-2">
+        { home.about_badges.map( badge =>
+          <li class="inline-flex items-center gap-2 rounded-full bg-bs-surface-2 px-3.5 py-2 text-sm font-semibold">
+            <Icon name={ badge.icon } size={ 16 } class="text-brand" />
+            { badge.label }
+          </li>
+        )}
+      </ul>
+
+      <a class="bs-btn inline-block self-start mt-2" href={ bookingUrl }>{ bookingCta }</a>
+
+    </div>
+
+  </article>
+
+</section>

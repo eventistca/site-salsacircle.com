@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "icon": "dumbbell",
+      "title": "Exercise therapy",
+      "content": "Custom exercises to move better, heal faster and stay active."
+    },
+    {
+      "icon": "zap",
+      "title": "Shockwave therapy",
+      "content": "Acoustic waves that speed healing in stubborn, irritated tissue."
+    },
+    {
+      "icon": "syringe",
+      "title": "Dry needling",
+      "content": "Fine needles that release tight muscles and trigger points."
+    },
+    {
+      "icon": "scan-line",
+      "title": "IASTM",
+      "content": "Tool-assisted soft tissue work that frees restrictions and boosts blood flow."
+    },
+    {
+      "icon": "move",
+      "title": "Joint mobilizations",
+      "content": "Hands-on joint work for smoother, better movement."
+    },
+    {
+      "icon": "circle-dot",
+      "title": "Cupping",
+      "content": "Eases pain, improves blood flow and releases tight fascia."
+    }
+  ]
+}

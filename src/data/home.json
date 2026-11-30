@@ -1,14 +1,123 @@
 {
-  "hero_title": "blackspike astro landing page",
-  "hero_content": "<p><strong>A free Astro landing theme made with Tailwind</strong> to help kick start your Astro website.</p><p>Uses modern CSS and HTML features for added zip, plus a slick swiper carousel. All in Astro JSX.</p>",
-  "services_title": "Our services",
-  "clients_title": "Trusted by some great companies",
-  "testimonials_title": "Clients ♥ us",
-  "case_studies_title": "Case studies",
-  "pricing_title": "We do design retainers",
-  "quote_content": "This <strong>design agency</strong> is a <strong>game changer</strong>. Its <strong>creative vision</strong>, <strong>user-focused approach</strong>, and <strong>seamless collaboration</strong> have <strong>transformed</strong> the way we <strong>build our brand</strong>. It’s <strong>not just an agency</strong> — it’s a <strong>powerful partner</strong> that <strong>delivers real results</strong>.",
-  "quote_cite": "Sean Higgins",
-  "quote_role": "CTO, Interia",
-  "quote_image": "/content-images/quote-man.avif",
-  "faq_title": "Frequently Asked Questions"
+  "hero_eyebrow": "Expert care, wherever you are",
+  "hero_title": "Mobile physiotherapy in **Guelph**",
+  "hero_content": "In-home physio across **Guelph, Kitchener, Waterloo, Cambridge and Rockwood**. I bring the equipment to you.",
+  "hero_image": "/src/assets/images/dumbbell-exercise.webp",
+  "hero_image_alt": "In-home physiotherapy: Eddy guiding a client through a dumbbell exercise",
+  "hero_badge_title": "I come to you",
+  "hero_badge_text": "Guelph & surrounding area",
+  "highlights": [
+    {
+      "icon": "sunrise",
+      "title": "Early mornings & weekends",
+      "text": "Appointments that fit your day"
+    },
+    {
+      "icon": "file-check",
+      "title": "No referral needed",
+      "text": "Book directly with a registered physio"
+    },
+    {
+      "icon": "receipt",
+      "title": "Insurance receipts",
+      "text": "Emailed to you after payment"
+    },
+    {
+      "icon": "video",
+      "title": "Virtual sessions",
+      "text": "When an in-person visit doesn't work"
+    }
+  ],
+  "services_title": "In-home physiotherapy services",
+  "services_intro": "Personalized care at your door. Virtual sessions available too.",
+  "conditions_title": "What I treat",
+  "conditions": [
+    {
+      "label": "Knee pain",
+      "link": "/blog/knee-pain-misconceptions/"
+    },
+    {
+      "label": "Low back pain",
+      "link": "/blog/physiotherapy-for-low-back-pain/"
+    },
+    {
+      "label": "Neck pain"
+    },
+    {
+      "label": "Shoulder pain"
+    },
+    {
+      "label": "Hip pain"
+    },
+    {
+      "label": "Ankle injuries"
+    },
+    {
+      "label": "Sciatica"
+    },
+    {
+      "label": "Vertigo & dizziness"
+    },
+    {
+      "label": "Concussion",
+      "link": "/blog/concussion-screening-and-treatment/"
+    },
+    {
+      "label": "ACL rehab",
+      "link": "/blog/mastering-acl-reconstruction-the-key-to-successful-prehab-and-rehab/"
+    },
+    {
+      "label": "Hip & knee replacement",
+      "link": "/blog/hip-and-knee-replacement-recovery/"
+    },
+    {
+      "label": "Sports injuries"
+    },
+    {
+      "label": "Falls & balance"
+    },
+    {
+      "label": "Chronic pain"
+    },
+    {
+      "label": "MS & ALS"
+    }
+  ],
+  "about_eyebrow": "Your physiotherapist",
+  "about_title": "Eddy Phachanhla, MScPT",
+  "about_content": "**Registered physiotherapist with a Master's from the University of Limerick.** I've worked with athletes, kids, adults, older adults and people with chronic conditions, and I bring that care to your door.",
+  "about_badges": [
+    {
+      "icon": "graduation-cap",
+      "label": "MScPT, BScHK"
+    },
+    {
+      "icon": "brain",
+      "label": "SHIFT concussion provider"
+    },
+    {
+      "icon": "syringe",
+      "label": "Dry needling & acupuncture"
+    },
+    {
+      "icon": "rotate-3d",
+      "label": "Vestibular rehab"
+    }
+  ],
+  "about_image": "/src/assets/images/eddy-standing.webp",
+  "about_image_alt": "Eddy Phachanhla, mobile physiotherapist in Guelph",
+  "quote_content": "**Motivation** comes from **within**, and I'm here to help you **activate it**.",
+  "quote_cite": "Eddy Phachanhla",
+  "quote_role": "MScPT, Registered Physiotherapist",
+  "quote_image": "/src/assets/images/eddy-portrait.webp",
+  "treatments_title": "Treatments I bring to your home",
+  "area_title": "Mobile physio across Guelph, Kitchener-Waterloo and Cambridge",
+  "area_content": "I travel to you in Guelph, Kitchener, Waterloo, Cambridge, Rockwood and surrounding communities. Can't meet in person? Book a virtual session.",
+  "steps_title": "How in-home physio works",
+  "faq_title": "Mobile physiotherapy FAQ",
+  "testimonials_title": "What clients say",
+  "blog_title": "Physio tips from Eddy",
+  "cta_title": "Start your health and wellness journey today.",
+  "cta_content": "Book online in a few minutes. You'll get an email confirming your time.",
+  "cta_image": "/src/assets/images/carrying-table.webp"
 }

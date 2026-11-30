@@ -1,83 +1,58 @@
-# blackspike astro landing page
+# Eddy's Mobile Physio
 
-[<img src="public/theme-preview/github-preview.jpg" alt="screens showing theme parts on iPads" style="max-width: 100%; height: auto; width: 100%;" width="1600">](public/theme-preview/github-preview.jpg)
+Website for [Eddy's Mobile Physio](https://eddysmobilephysio.com), in-home physiotherapy in Guelph, Kitchener, Waterloo, Cambridge and Rockwood.
 
-## A free, modern, [Astro](https://astro.build/) landing page theme made with [Tailwind](https://tailwindcss.com/) to help kick start your next Astro project
+Built with [Astro](https://astro.build/) and [Tailwind](https://tailwindcss.com/) on the [blackspike astro landing page](https://github.com/blackspike/blackspike-astro-landing-page) theme (CC BY 4.0). Content is edited with [Sveltia CMS](https://sveltiacms.app/).
 
-We built this page as the first version of our own website, [blackspike.com](https://www.blackspike.com), but switched to a different design later.
+## Editing the site
 
-Rather than let it gather dust, we decided to modernise it, try out some fresh new CSS features and give it back to the Astro community.
+Open `/admin/` on the site (for now the demo at https://salsacircle.com/admin/) and sign in with GitHub.
 
-You can read more about how we built it and the cool new tech we used [on our blog post](https://astro.build/themes/details/blackspike-astro-landing-page/).
+- **Blog posts**: "New Blog post", fill in title, summary, date, cover image and the post, then Save. Turn on **Draft** to save without publishing.
+- **Site content**: contact details, booking link, menu, home page text, services, treatments, what to expect, testimonials and FAQ.
 
-Now available as an official Astro theme! [Download it from the Astro themes page](https://astro.build/themes/details/blackspike-astro-landing-page/)
+Every save is a commit to `main`, and the site rebuilds and redeploys in about a minute.
 
-## Live demo https://astro-theme.blackspike.com
+## Where things live
 
-We hope you find it useful!
+| What | Where |
+| --- | --- |
+| Blog posts | `src/content/blog/<slug>/index.md`, with that post's images in the same folder |
+| Home page and settings text | `src/data/*.json` |
+| Home page images | `src/assets/images/` |
+| Editor configuration | `public/admin/config.yml` |
+| Icons the editor can pick from | `src/lib/icons.ts` (and the icon options in `public/admin/config.yml`) |
+| Towns on the service area map | `src/lib/serviceArea.ts` |
+| Redirects from the old Squarespace URLs | `astro.config.mjs` |
 
-## License
+Text fields accept Markdown (`**bold**`, links).
 
-Theme and 3D images are licensed under a [Creative Commons Attribution 4.0 International Public License](https://creativecommons.org/licenses/by/4.0/).
+## Running locally
 
-Created by blackspike [blackspike design](https://www.blackspike.com) – a web design & development team specialising in Astro, Vue, Nuxt & Wordpress websites
+```sh
+pnpm install
+NODE_ENV=development pnpm dev --port 4321
+```
 
-## Astro 5 Features
+Open http://localhost:4321/. `NODE_ENV=development` matters if your shell exports `NODE_ENV=production`: Astro's dev image endpoint returns 500s without it.
 
-- [Image component](https://docs.astro.build/en/guides/images/#display-optimized-images-with-the-image--component) for optimised AVIF images
-- All-[JSX](https://docs.astro.build/en/reference/astro-syntax/) native astro components
-- SVGs imported as [SVG components](https://docs.astro.build/en/guides/images/#svg-components)
-- JSON-powered content (easy to edit UI text or hook up a CMS!)
-- Experimental [Fonts API](https://docs.astro.build/en/reference/experimental-flags/fonts/)
+To try the editor locally, open http://localhost:4321/admin/index.html in Chrome or Edge, choose **Work with Local Repository** and pick this folder. Saves write straight to the files here.
 
-## CSS & HTML Features
+## Deploying
 
-- [Tailwind 4](https://tailwindcss.com/blog/tailwindcss-v4)
-- HTML modal dialog
-- JS-free scroll-linked animations
-- JS-free exclusive accordions with details/summary (animated!)
-- Container queries
-- Linear easing for bouncing / springing
-- Text wrap pretty / balance
+`.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main`.
 
-## JS Features
+The editor signs in through the Sveltia auth worker at `sveltia-cms-auth.tiedye1.workers.dev`. If that worker restricts domains (`ALLOWED_DOMAINS`), the site's domain must be on its list.
 
-- [swiper.js](https://swiperjs.com/) carousel
+## Demo on salsacircle.com
 
-## Previews
+This repo is currently published from `eventistca/site-salsacircle.com`, so the demo is at https://salsacircle.com. Every page carries `noindex` until the site is on eddysmobilephysio.com, so the demo never competes in Google with Eddy's real site.
 
-[<img src="public/theme-preview/blackspike-theme-1.jpg" alt="screenshot of dark theme landing page on desktop and on ipad browsers" style="max-width: 100%; height: auto; width: 100%;" width="1600">](public/theme-preview/blackspike-theme-1.jpg)
+## Moving to eddysmobilephysio.com
 
-[<img src="public/theme-preview/blackspike-theme-2.jpg" alt="screenshot of dark theme carousel slides with 3D backgrounds" style="max-width: 100%; height: auto; width: 100%;" width="1600">](public/theme-preview/blackspike-theme-2.jpg)
+1. In `astro.config.mjs`, set `site` to `'https://eddysmobilephysio.com'`. This also turns on search engine indexing.
+2. In `public/admin/config.yml`, set `repo` to the repo that will host it and `site_url` to `https://eddysmobilephysio.com/`.
+3. Add the custom domain under **Settings → Pages** and point the DNS at GitHub Pages.
+4. Add `eddysmobilephysio.com` to the auth worker's allowed domains, if it has a list.
 
-[<img src="public/theme-preview/blackspike-theme-4.jpg" alt="screens showing theme parts" style="max-width: 100%; height: auto; width: 100%;" width="1600">](public/theme-preview/blackspike-theme-4.jpg)
-
-[<img src="public/theme-preview/blackspike-theme-5.jpg" alt="dark theme pricing section on laptop and iPhone browsers" style="max-width: 100%; height: auto; width: 100%;" width="1600">](public/theme-preview/blackspike-theme-5.jpg)
-
-[<img src="public/theme-preview/blackspike-theme-full.webp" alt="full page preview" style="max-width: 100%; height: auto; width: 100%;" width="1600">](public/theme-preview/blackspike-theme-full.webp)
-
-## Credits
-
-- Fake logos by [uicontent.co](https://uicontent.co/svg-dummy-logo/)
-- Quote avatar person by [thispersondoesnotexist.com](https://thispersondoesnotexist.com/)
-- Misc icons and logo from [icones.js.org](https://icones.js.org/) by [@antfu](https://github.com/antfu)
-- Carousel powered by [swiperjs.com](https://swiperjs.com/)
-- Inter font by [rsms.me](https://rsms.me/inter/)
-
-## Tags
-
-#tailwind #tailwind4 #astro #landingPage #css #html #swiper #dark #theme
-
-## Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
+The old Squarespace URLs (`/about`, `/services`, `/contact` and the old blog post URLs) redirect to their new pages.

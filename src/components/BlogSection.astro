@@ -1,0 +1,27 @@
+---
+
+import type { CollectionEntry } from 'astro:content'
+import PostCard from './PostCard.astro'
+import { href } from '../lib/site'
+
+interface Props {
+  title: string
+  posts: CollectionEntry<'blog'>[]
+}
+
+const { title, posts } = Astro.props
+
+---
+
+<section class="bs-container bs-mt-lg" id="blog">
+
+  <header class="flex flex-wrap items-end justify-between gap-4">
+    <h2 class="bs-h2">{ title }</h2>
+    <a class="bs-btn-quiet" href={ href('/blog/') }>All posts</a>
+  </header>
+
+  <div class="bs-mt-md grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    { posts.map( post => <PostCard post={ post } /> )}
+  </div>
+
+</section>

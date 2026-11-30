@@ -1,22 +1,25 @@
 @import "tailwindcss";
 @reference "./global.css";
 
+/* Primary: Eddy's blue */
 .bs-btn {
 
   @apply
     active:translate-y-[1px]
-    active:bg-bs-surface-2
-    bg-bs-surface-3
+    bg-brand
+    hover:bg-brand-dark
     duration-200
     focus-visible:outline-none
     focus-visible:ring-2
-    focus-visible:ring-white/75
+    focus-visible:ring-brand/50
+    focus-visible:ring-offset-2
     font-semibold
     px-5
-    py-4
+    py-3.5
     rounded-md
-    text-bs-foreground-light
+    text-white
     text-center
+    whitespace-nowrap
     transition-all
     relative
     overflow-clip
@@ -33,5 +36,45 @@
     hover:before:translate-x-0
     hover:before:opacity-10
     active:before:opacity-0
+    ;
+}
+
+/* Secondary: white with a border, for arrows and quieter actions */
+.bs-btn-quiet {
+  @apply
+    active:translate-y-[1px]
+    bg-bs-surface-0
+    border
+    border-bs-surface-3
+    hover:border-brand
+    hover:text-brand
+    duration-200
+    focus-visible:outline-none
+    focus-visible:ring-2
+    focus-visible:ring-brand/50
+    font-semibold
+    px-5
+    py-3.5
+    rounded-md
+    text-ink
+    text-center
+    transition-all
+    ;
+}
+
+/* Text link styled as a button, for navigation */
+.bs-btn-ghost {
+  @apply
+    px-4
+    py-2.5
+    rounded-md
+    text-ink
+    hover:bg-bs-surface-2
+    hover:text-brand
+    transition-colors
+    duration-200
+    focus-visible:outline-none
+    focus-visible:ring-2
+    focus-visible:ring-brand/50
     ;
 }

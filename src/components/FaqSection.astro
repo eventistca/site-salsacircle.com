@@ -1,26 +1,33 @@
 ---
 
 import DetailsAccordion from "./DetailsAccordion.astro"
+import Icon from './Icon.astro'
+import { md, telLink } from '../lib/site'
+import type faqData from '../data/faq.json'
+import type settingsData from '../data/settings.json'
 
-const { title, faq } = Astro.props
+interface Props {
+  title: string
+  faq: typeof faqData.items
+  settings: typeof settingsData
+}
+
+const { title, faq, settings } = Astro.props
 
 ---
 
-<section class="bs-container bs-mt-lg grid" id="faq">
+<section class="bs-container bs-mt-lg grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-14 items-start" id="faq">
 
-  <!-- Title -->
-  { title && <h2 class="bs-h2 text-center md:text-left" set:html={ title } />}
+  <header class="flex flex-col gap-5 lg:sticky lg:top-8">
+    <h2 class="bs-h2">{ title }</h2>
+    <p class="text-muted bs-body-text">Can't find your answer? Get in touch.</p>
+    <a class="self-start inline-flex items-center gap-2 font-semibold hover:text-brand" href={ telLink(settings.phone) }><Icon name="phone" size={ 18 } class="text-brand" />{ settings.phone }</a>
+  </header>
 
-  <!-- FAQ -->
-  <div class="grid gap-2 bs-mt-sm">
-
-    <!-- Item -->
+  <div class="grid gap-2">
     { faq.map( item =>
-
-      <DetailsAccordion question={item.question} answer={item.answer} />
-
+      <DetailsAccordion question={ item.question } answer={ md(item.answer) } />
     )}
-
   </div>
 
 </section>

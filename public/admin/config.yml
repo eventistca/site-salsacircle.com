@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Content editor for Eddy's Mobile Physio (Sveltia CMS).
+# Open /admin/ on the site and sign in with GitHub. Every save is a commit to main,
+# which rebuilds and redeploys the site in about a minute.
+
+backend:
+  name: github
+  repo: eventistca/site-salsacircle.com
+  branch: main
+  base_url: https://sveltia-cms-auth.tiedye1.workers.dev
+
+site_url: https://salsacircle.com/
+logo:
+  src: ../favicon.png
+
+# Images for the home page. Blog post images are stored next to each post instead.
+media_folder: src/assets/images
+public_folder: /src/assets/images
+
+# Phone photos are large: shrink and convert them on upload.
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    description: Click New to write a post. Posts show newest first on the blog.
+    folder: src/content/blog
+    path: '{{slug}}/index'
+    media_folder: ''
+    public_folder: ''
+    create: true
+    delete: true
+    preview_path: blog/{{slug}}/
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    summary: '{{title}} · {{date | date("MMM D, YYYY")}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Summary
+        name: description
+        widget: text
+        hint: One or two sentences. Shown on the blog page, in link previews and in Google results.
+      - { label: Publish date, name: date, widget: datetime, type: date, default: '{{now}}' }
+      - { label: Cover image, name: cover, widget: image }
+      - label: Cover image description
+        name: cover_alt
+        widget: string
+        hint: Describe the photo for people using screen readers, e.g. "Eddy treating a client's shoulder".
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+        hint: Turn on to save the post without showing it on the site.
+      - { label: Post, name: body, widget: richtext }
+
+  - name: site
+    label: Site content
+    files:
+
+      - name: settings
+        label: Contact & booking
+        file: src/data/settings.json
+        fields:
+          - { label: Site title (browser tab and Google), name: title, widget: string }
+          - { label: Site description (Google), name: description, widget: text }
+          - { label: Author name on blog posts, name: author, widget: string }
+          - { label: Booking link, name: booking_url, widget: string }
+          - { label: Booking button text, name: booking_cta, widget: string }
+          - { label: Phone, name: phone, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: Service area, name: service_area, widget: text }
+          - { label: Availability, name: availability, widget: string }
+          - label: Menu
+            name: nav
+            widget: list
+            label_singular: Menu link
+            summary: '{{title}} → {{link}}'
+            fields:
+              - { label: Text, name: title, widget: string }
+              - { label: Link, name: link, widget: string, hint: 'A section like /#faq, a page like /blog/, or a full https:// address.' }
+
+      - name: home
+        label: Home page
+        file: src/data/home.json
+        fields:
+          - { label: Tagline above the title, name: hero_eyebrow, widget: string }
+          - { label: Hero title, name: hero_title, widget: string, hint: 'Words in **double asterisks** turn blue with a swoosh underneath.' }
+          - { label: Hero text, name: hero_content, widget: richtext }
+          - { label: Hero image, name: hero_image, widget: image }
+          - { label: Hero image description, name: hero_image_alt, widget: string }
+          - { label: Hero badge title, name: hero_badge_title, widget: string }
+          - { label: Hero badge text, name: hero_badge_text, widget: string }
+          - label: Highlights under the hero
+            name: highlights
+            widget: list
+            label_singular: Highlight
+            summary: '{{title}}'
+            fields:
+              - &icon_field { label: Icon, name: icon, widget: select, options: [activity, bone, brain, calendar-check, car, circle-dot, credit-card, dumbbell, file-check, footprints, graduation-cap, house, map-pin, move, phone, presentation, receipt, rotate-3d, scan-line, stethoscope, sunrise, syringe, trophy, video, zap] }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: string }
+          - { label: Services title, name: services_title, widget: string }
+          - { label: Services intro, name: services_intro, widget: text }
+          - { label: Conditions title, name: conditions_title, widget: string }
+          - label: Conditions
+            name: conditions
+            widget: list
+            label_singular: Condition
+            summary: '{{label}}'
+            fields:
+              - { label: Condition, name: label, widget: string }
+              - { label: Link, name: link, widget: string, required: false, hint: 'Optional. A blog post about it, like /blog/knee-pain-misconceptions/' }
+          - { label: About label, name: about_eyebrow, widget: string }
+          - { label: About title, name: about_title, widget: string }
+          - { label: About text, name: about_content, widget: richtext }
+          - label: About badges
+            name: about_badges
+            widget: list
+            label_singular: Badge
+            summary: '{{label}}'
+            fields:
+              - *icon_field
+              - { label: Text, name: label, widget: string }
+          - { label: About image, name: about_image, widget: image }
+          - { label: About image description, name: about_image_alt, widget: string }
+          - { label: Quote, name: quote_content, widget: string, hint: 'Words in **double asterisks** turn blue as you scroll.' }
+          - { label: Quote name, name: quote_cite, widget: string }
+          - { label: Quote role, name: quote_role, widget: string }
+          - { label: Quote photo, name: quote_image, widget: image }
+          - { label: Treatments title, name: treatments_title, widget: string }
+          - { label: Service area title, name: area_title, widget: string }
+          - { label: Service area text, name: area_content, widget: text }
+          - { label: How it works title, name: steps_title, widget: string }
+          - { label: Testimonials title, name: testimonials_title, widget: string }
+          - { label: Blog title, name: blog_title, widget: string }
+          - { label: FAQ title, name: faq_title, widget: string }
+          - { label: Closing title, name: cta_title, widget: string }
+          - { label: Closing text, name: cta_content, widget: text }
+          - { label: Closing background image, name: cta_image, widget: image }
+
+      - name: services
+        label: Services
+        file: src/data/services.json
+        fields:
+          - label: Services
+            name: items
+            widget: list
+            label_singular: Service
+            summary: '{{title}}'
+            fields:
+              - *icon_field
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: content, widget: richtext }
+              - { label: Image, name: image, widget: image }
+              - { label: Image description, name: image_alt, widget: string }
+
+      - name: treatments
+        label: Treatments
+        file: src/data/treatments.json
+        fields:
+          - label: Treatments
+            name: items
+            widget: list
+            label_singular: Treatment
+            summary: '{{title}}'
+            fields:
+              - *icon_field
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: content, widget: richtext }
+
+      - name: steps
+        label: How it works
+        file: src/data/steps.json
+        fields:
+          - label: Steps
+            name: items
+            widget: list
+            label_singular: Step
+            summary: '{{title}}'
+            fields:
+              - *icon_field
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: content, widget: richtext }
+
+      - name: testimonials
+        label: Testimonials
+        file: src/data/testimonials.json
+        fields:
+          - label: Testimonials
+            name: items
+            widget: list
+            label_singular: Testimonial
+            summary: '{{name}}'
+            fields:
+              - { label: Highlight, name: highlight, widget: text, required: false, hint: 'Optional. A short line copied from the review, shown big. The full review opens with "Read full review".' }
+              - { label: Full review, name: quote, widget: text }
+              - { label: Name, name: name, widget: string }
+
+      - name: faq
+        label: FAQ
+        file: src/data/faq.json
+        fields:
+          - label: Questions
+            name: items
+            widget: list
+            label_singular: Question
+            summary: '{{question}}'
+            fields:
+              - { label: Question, name: question, widget: string }
+              - { label: Answer, name: answer, widget: richtext }

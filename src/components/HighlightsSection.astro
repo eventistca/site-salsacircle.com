@@ -1,0 +1,32 @@
+---
+
+import Icon from './Icon.astro'
+import type homeData from '../data/home.json'
+
+interface Props {
+  highlights: typeof homeData.highlights
+}
+
+const { highlights } = Astro.props
+
+---
+
+<section class="bs-container" aria-label="Why mobile physio">
+
+  <ul class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+
+    { highlights.map( item =>
+
+      <li class="flex flex-col sm:flex-row sm:items-center gap-3 p-4 md:p-5 rounded-2xl bg-bs-surface-0 border border-bs-surface-3">
+        <span class="grid place-items-center shrink-0 h-11 w-11 rounded-xl bg-brand/10 text-brand"><Icon name={ item.icon } size={ 22 } /></span>
+        <span class="flex flex-col gap-0.5">
+          <span class="font-semibold leading-snug">{ item.title }</span>
+          <span class="text-sm text-muted leading-snug">{ item.text }</span>
+        </span>
+      </li>
+
+    )}
+
+  </ul>
+
+</section>

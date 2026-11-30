@@ -1,28 +1,44 @@
 ---
 
+import type testimonialsData from '../data/testimonials.json'
+
+interface Props {
+  title: string
+  testimonials: typeof testimonialsData.items
+}
+
 const { title, testimonials } = Astro.props
 
 ---
 
-<section class="bs-container bs-mt-lg">
+<section class="bs-container bs-mt-lg" id="testimonials">
 
-  <!-- Title -->
-  { title && <h2 class="bs-h2 text-center md:text-left">{ title }</h2>}
+  <h2 class="bs-h2 text-center md:text-left">{ title }</h2>
 
-  <!-- Testimonials -->
-  <div class="group bs-mt-md grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 place-content-center gap-4">
+  <div class="bs-mt-md grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
-    <!-- Quote -->
     { testimonials.map( item =>
 
-      <blockquote
-        class:list={["group-hover:opacity-75 hover:opacity-100 duration-300 p-3 md:p-5 flex flex-col gap-3 justify-between border rounded-md bg-bs-surface-2 border-bs-surface-3 transition-all grid-flow-dense", item.quote.length > 100 ? "lg:col-span-2" : ""]}>
+      <blockquote class="p-6 md:p-8 flex flex-col gap-4 rounded-2xl bg-bs-surface-0 border border-bs-surface-3">
 
-        <!-- Text -->
-        <p set:html={ item.quote } class:list={["text-sm lg:text-lg", item.quote.length > 100 ? "line-clamp-4 lg:line-clamp-none" : ""]} />
+        <span class="font-display text-brand text-6xl leading-[0.5] h-6" aria-hidden="true">“</span>
 
-        <!-- Cite -->
-        <cite class="not-italic text-bs-foreground-dark text-sm font-semibold">@{ item.handle }</cite>
+        <!-- A highlight from the review, with the full review one click away -->
+        { 'highlight' in item
+          ? <>
+              <p class="font-display text-xl text-balance">{ item.highlight }</p>
+              <details class="group text-sm text-muted">
+                <summary class="cursor-pointer font-semibold text-ink hover:text-brand list-none [&::-webkit-details-marker]:hidden">
+                  <span class="group-open:hidden">Read full review</span>
+                  <span class="hidden group-open:inline">Hide full review</span>
+                </summary>
+                <p class="mt-3 bs-body-text">{ item.quote }</p>
+              </details>
+            </>
+          : <p class="font-display text-xl text-balance">{ item.quote }</p>
+        }
+
+        <cite class="not-italic text-brand text-sm font-semibold mt-auto">{ item.name }</cite>
 
       </blockquote>
 
@@ -31,4 +47,3 @@ const { title, testimonials } = Astro.props
   </div>
 
 </section>
-

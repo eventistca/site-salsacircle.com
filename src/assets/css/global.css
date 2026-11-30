@@ -1,17 +1,24 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
 
-  --font-display: var(--font-inter-display), "ui-sans-serif", "system-ui", "sans-serif";
-  --font-body: var(--font-inter), "ui-sans-serif", "system-ui", "sans-serif";
+  --font-display: var(--font-poppins), "ui-sans-serif", "system-ui", "sans-serif";
+  --font-body: var(--font-poppins), "ui-sans-serif", "system-ui", "sans-serif";
 
-  --color-bs-surface-0: #121212;
-  --color-bs-surface-1: #18181B;
-  --color-bs-surface-2: rgba(255, 255, 255, 0.03);
-  --color-bs-surface-3: #2F2F31;
+  /* Eddy's Mobile Physio brand */
+  --color-brand: #3F69CA;
+  --color-brand-dark: #2C51A8;
+  --color-brand-soft: #CBD3E7;
+  --color-navy: #16213D;
 
-  --color-bs-foreground-light: #eee;
-  --color-bs-foreground-dark: #9f9f9f;
+  --color-bs-surface-0: #FFFFFF;
+  --color-bs-surface-1: #F5F7FB;
+  --color-bs-surface-2: #EDF1F9;
+  --color-bs-surface-3: #D9E0EF;
+
+  --color-ink: #111A2E;
+  --color-muted: #55607A;
 
   --color-current: currentColor;
 

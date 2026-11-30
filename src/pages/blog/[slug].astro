@@ -1,0 +1,92 @@
+---
+
+import type { GetStaticPaths } from 'astro'
+import { render } from 'astro:content'
+import { Image, getImage } from 'astro:assets'
+
+import Layout from "../../layouts/Layout.astro"
+import Band from "../../components/Band.astro"
+import PostCard from "../../components/PostCard.astro"
+import home from "../../data/home.json"
+import settings from "../../data/settings.json"
+import { formatDate, getPublishedPosts } from "../../lib/blog"
+import { contentImage, href } from "../../lib/site"
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts()
+  return posts.map( post => ({
+    params: { slug: post.id },
+    props: { post, morePosts: posts.filter( other => other.id !== post.id ).slice(0, 3) },
+  }))
+}) satisfies GetStaticPaths
+
+const { post, morePosts } = Astro.props
+const { Content } = await render(post)
+const socialImage = await getImage({ src: post.data.cover, width: 1200, height: 630, format: 'jpg' })
+
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  image: new URL(socialImage.src, Astro.site).href,
+  author: { '@type': 'Person', name: settings.author, jobTitle: 'Registered Physiotherapist' },
+  publisher: { '@type': 'Organization', name: "Eddy's Mobile Physio" },
+}
+
+---
+
+<Layout title={ post.data.title } description={ post.data.description } socialImage={ socialImage.src } type="article">
+
+  <script slot="head" type="application/ld+json" set:html={ JSON.stringify(article) } />
+
+  <article class="bs-container max-w-4xl pt-8 lg:pt-14 pb-16 lg:pb-24">
+
+    <a class="text-sm font-semibold text-brand hover:text-brand-dark" href={ href('/blog/') }>← All posts</a>
+
+    <header class="flex flex-col gap-5 mt-6">
+      <h1 class="bs-h1 !text-4xl md:!text-5xl">{ post.data.title }</h1>
+      <p class="text-muted">
+        By { settings.author } · <time datetime={ post.data.date.toISOString().slice(0, 10) }>{ formatDate(post.data.date) }</time>
+      </p>
+    </header>
+
+    <Image
+      src={ post.data.cover }
+      alt={ post.data.cover_alt }
+      widths={[ 800, 1200, 1600 ]}
+      sizes="(min-width: 960px) 896px, 92vw"
+      class="mt-8 w-full aspect-[16/9] object-cover rounded-xl"
+      loading="eager"
+      fetchpriority="high"
+    />
+
+    <div class="prose prose-lg max-w-none mt-10 prose-headings:font-display prose-headings:font-medium prose-a:text-brand prose-strong:text-ink prose-img:rounded-xl">
+      <Content />
+    </div>
+
+    <!-- Author -->
+    <aside class="mt-14 flex flex-col sm:flex-row sm:items-center gap-5 p-6 md:p-8 rounded-xl bg-bs-surface-2">
+      <Image src={ contentImage(home.quote_image) } alt="" width={ 160 } height={ 160 } class="h-20 w-20 rounded-full object-cover object-top shrink-0" />
+      <div class="flex-1">
+        <p class="font-semibold text-lg">{ settings.author }</p>
+        <p class="text-muted">{ home.quote_role }. Mobile, in-home physiotherapy in Guelph, Kitchener, Waterloo, Cambridge and Rockwood.</p>
+      </div>
+      <a class="bs-btn self-start sm:self-center" href={ settings.booking_url }>{ settings.booking_cta }</a>
+    </aside>
+
+  </article>
+
+  { morePosts.length > 0 && (
+    <Band tone="white">
+    <section class="bs-container">
+      <h2 class="bs-h2">More from the blog</h2>
+      <div class="bs-mt-md grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        { morePosts.map( other => <PostCard post={ other } /> )}
+      </div>
+    </section>
+    </Band>
+  )}
+
+</Layout>

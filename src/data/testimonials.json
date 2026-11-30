@@ -1,42 +1,33 @@
-[
-  {
-    "quote": "Sent over a logo request and had a polished concept in minutes—this team is pure magic!",
-    "handle": "daviscarder"
-  },
-  {
-    "quote": "Clicked a few buttons in the 3D design tool, and boom—my model came to life!",
-    "handle": "kadinwestervelt"
-  },
-  {
-    "quote": "Website setup took 2 minutes. I was live instantly. This is a game-changer! Everything from the layout to the mobile responsiveness worked flawlessly right out of the box. I didn’t need a developer or any technical skills — just a few clicks, and we were online with a stunning, professional site.",
-    "handle": "kaylynnkenter"
-  },
-  {
-    "quote": "Sent a link to preview the design, and everything just worked. Super simple and fast!",
-    "handle": "ryanstanton"
-  },
-  {
-    "quote": "Launched the new logo in no time. Reactions were instant. Feels like magic! The process was smooth from start to finish — the design team understood our vision perfectly, and the final result captured our brand’s personality better than we imagined. We’ve had compliments pouring in ever since.",
-    "handle": "erincalzoni"
-  },
-  {
-    "quote": "Uploaded our 3D assets and shared them with the team within minutes. It’s ridiculously easy!",
-    "handle": "jaxsonlipshutz"
-  },
-  {
-    "quote": "Followed the website launch guide, and it just worked—like magic!",
-    "handle": "charlieherwitz"
-  },
-  {
-    "quote": "Clicked ‘Share’ on the design prototype, and we were reviewing in moments. Amazing simplicity!",
-    "handle": "tianakorsgaard"
-  },
-  {
-    "quote": "Logged in, shared our new logo package, and instantly got feedback. Couldn’t be easier!",
-    "handle": "jaydonkorsgaard"
-  },
-  {
-    "quote": "Uploaded the logo, and the final render was instant. It’s seriously impressive!",
-    "handle": "talanbaptista"
-  }
-]
+{
+  "items": [
+    {
+      "quote": "Eddy was great in bringing me up to full health. Highly recommend!",
+      "name": "Eric G."
+    },
+    {
+      "highlight": "He was very thorough and knowledgeable.",
+      "quote": "Eddy was great with my 9 yr old. He was very thorough and knowledgeable. Not only did he help rehab his knee but he also gave us tips on preventing it from getting injured again. Thank you so much for all your help!",
+      "name": "RG"
+    },
+    {
+      "highlight": "Did a great job helping me with my femoral nerve issues that affected my ability to hike.",
+      "quote": "Eddy Phachanhla (physiotherapist) did a great job helping me with my femoral nerve issues that affected my ability to hike. I would highly recommend him.",
+      "name": "Sue W."
+    },
+    {
+      "highlight": "Within 5 weeks I went from crawling to a return to full activity!",
+      "quote": "Eddy P. is both a very skilled and compassionate physio therapist that I highly recommend. I strained both of my hamstrings and within 5 weeks I went from crawling to a return to full activity! He was very thorough, creative, attentive and also incredibly open to pulling in other expertise (osteopathic, acupuncture) to support my healing. His extensive knowledge combined with his humility and curiosity make him extremely attentive and highly effective in implementing a successful program of recovery. I am very grateful for the wonderful results I achieved under his very skilled and personable care.",
+      "name": "April S."
+    },
+    {
+      "highlight": "Get me back to my normal life without any pain.",
+      "quote": "After dealing with my knee problem Eddy P. did assessment on my knee, He help me with proper exercises programs which I was able to do at home on daily bases. My appointments at the clinic twice a week help me get better & able to walk properly again without pain. Eddy P. explained what, how & why each exercise good for me and making sure I'm not going to overdo them. This is the second time I went to this Clinic because they have great staff's members, they know what & how to deal with each passion. I'm really appreciated the help I get from Eddy P. get me back to my normal life without any pain. I am highly recommended to anyone. Thank you",
+      "name": "Zolton O."
+    },
+    {
+      "highlight": "In 2 sessions I was basically back to normal again.",
+      "quote": "Eddy is a tremendous physiotherapist. I came in primarily with a shoulder problem from rock climbing dragging for months and in 2 sessions I was basically back to normal again. He is very thorough, energetic and effective and although we went through my injury list in details, he also made sure to send me home with noticeable improvement from the very first visit. I didn't think my issue was very serious nor that it would take long but this experience blew all my expectations. Highly recommended!",
+      "name": "Simone G."
+    }
+  ]
+}

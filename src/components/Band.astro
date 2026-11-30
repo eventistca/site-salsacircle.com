@@ -1,0 +1,17 @@
+---
+
+// A full-width stripe that groups one or more sections, so neighbouring sections read as separate blocks.
+interface Props {
+  tone: 'plain' | 'white'
+}
+
+const { tone } = Astro.props
+
+---
+
+<div class:list={[
+  'py-16 lg:py-24 border-t border-bs-surface-3/70 [&>*:first-child]:mt-0',
+  tone === 'white' && 'bg-bs-surface-0',
+]}>
+  <slot />
+</div>

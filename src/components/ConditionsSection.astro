@@ -1,0 +1,35 @@
+---
+
+import { href } from '../lib/site'
+import type homeData from '../data/home.json'
+
+interface Props {
+  title: string
+  conditions: typeof homeData.conditions
+}
+
+const { title, conditions } = Astro.props
+
+---
+
+<section class="bs-container bs-mt-md" id="conditions">
+
+  <div class="rounded-2xl bg-bs-surface-0 border border-bs-surface-3 p-6 md:p-10 flex flex-col lg:flex-row gap-6 lg:gap-14 lg:items-center">
+
+    <h2 class="bs-h2 shrink-0">{ title }</h2>
+
+    <!-- Blue chips link to a blog post about that condition -->
+    <ul class="flex flex-wrap gap-2">
+      { conditions.map( item =>
+        <li>
+          { item.link
+            ? <a class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold bg-brand/10 text-brand hover:bg-brand hover:text-white transition-colors" href={ href(item.link) }>{ item.label }<span aria-hidden="true">→</span></a>
+            : <span class="inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold bg-bs-surface-2 text-ink">{ item.label }</span>
+          }
+        </li>
+      )}
+    </ul>
+
+  </div>
+
+</section>

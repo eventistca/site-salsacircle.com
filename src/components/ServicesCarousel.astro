@@ -1,37 +1,46 @@
 ---
 
+import { Image } from 'astro:assets'
 import Arrow from '../assets/theme-images/icon-arrow.svg'
+import Icon from './Icon.astro'
+import { contentImage, md } from '../lib/site'
+import type servicesData from '../data/services.json'
 
-const { title, services } = Astro.props
+interface Props {
+  title: string
+  intro: string
+  services: typeof servicesData.items
+  bookingUrl: string
+  bookingCta: string
+}
+
+const { title, intro, services, bookingUrl, bookingCta } = Astro.props
 
 ---
 
-<section id="services">
+<section id="services" class="bs-mt-lg">
 
   <!-- Header -->
-  <header class="bs-container flex items-center justify-between">
+  <header class="bs-container flex flex-col md:flex-row md:items-end justify-between gap-6">
 
-    { title && <h2 class="bs-h2">{ title }</h2>}
+    <div class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="bs-h2">{ title }</h2>
+      <p class="text-muted bs-body-text md:text-lg">{ intro }</p>
+    </div>
 
     <!-- Buttons -->
-    <nav class="bs-st-button-wrapper flex justify-center gap-4">
+    <nav class="bs-st-button-wrapper flex gap-3" aria-label="Services carousel">
 
-      <!-- Prev -->
-      <button aria-label="Previous slide"
-        class="js-fc-btn-prev group bs-btn rounded-full !p-0 flex items-center justify-center h-10 w-10 md:h-12 md:w-12">
-
-        <Arrow class="opacity-60 h-4 w-4 -translate-x-[2px] group-active:translate-y-[1px]" height="16" width="25" />
-
+      <button aria-label="Previous service"
+        class="js-fc-btn-prev group bs-btn-quiet rounded-full !p-0 flex items-center justify-center h-12 w-12">
+        <Arrow class="h-4 w-4 -translate-x-[2px] group-active:translate-y-[1px]" height="16" width="25" />
       </button>
 
-      <!-- Next -->
-      <button
-        aria-label="Next slide"
-        class="js-fc-btn-next group bs-btn rounded-full !p-0 flex items-center justify-center h-10 w-10 md:h-12 md:w-12 -scale-x-100">
-
-        <Arrow class="opacity-60 h-4 w-4 -translate-x-[2px] group-active:translate-y-[1px]" height="16" width="25" />
-
+      <button aria-label="Next service"
+        class="js-fc-btn-next group bs-btn-quiet rounded-full !p-0 flex items-center justify-center h-12 w-12 -scale-x-100">
+        <Arrow class="h-4 w-4 -translate-x-[2px] group-active:translate-y-[1px]" height="16" width="25" />
       </button>
+
     </nav>
   </header>
 
@@ -41,35 +50,32 @@ const { title, services } = Astro.props
 
       { services.map( item =>
 
-      // Slides
-
       <div class="swiper-slide bg-bs-surface-0 border border-bs-surface-3 rounded-xl overflow-hidden !h-auto">
 
-        <figure class="flex flex-col gap-6 isolate min-h-[50svh] md:min-h-[40rem] h-full">
+        <figure class="relative isolate flex flex-col md:min-h-[30rem] h-full">
 
-          {/* BG image */}
-          <img src={ item.image } alt={ item.image_alt } loading="lazy"
-            class="opacity-20 md:opacity-80 rounded-xl grayscale overflow-hidden w-full h-full object-cover object-left absolute inset-0"
-            height="1024" width="768" />
+          {/* Image: on top on phones, full bleed behind the text from md up */}
+          <Image
+            src={ contentImage(item.image) }
+            alt={ item.image_alt }
+            widths={[ 640, 1200 ]}
+            sizes="(min-width: 768px) 80vw, 100vw"
+            class="w-full aspect-[16/10] md:aspect-auto md:absolute md:inset-0 md:h-full object-cover md:object-right -z-10"
+          />
 
-          {/* Gradient mask */}
-          <div
-            class="hidden md:block absolute rounded-xl overflow-hidden w-full h-full object-cover object-left inset-0 bg-gradient-to-r from-bs-surface-0/90 via-bs-surface-0/60">
-          </div>
+          {/* Fade into white so the text stays readable */}
+          <div class="hidden md:block absolute inset-0 -z-10 bg-gradient-to-r from-bs-surface-0 from-30% via-bs-surface-0/70 via-45% to-transparent to-65%"></div>
 
           {/* Content */}
-          <figcaption class="z-10 p-6 sm:p-10 md:p-20 max-w-xl flex flex-col gap-6 h-full">
+          <figcaption class="p-6 sm:p-10 md:p-16 md:max-w-lg flex flex-col gap-5 h-full">
 
-            {/* Title */}
-            <h2 class="bs-h2" set:html={ item.title } />
+            <span class="grid place-items-center h-12 w-12 rounded-xl bg-brand text-white shadow-lg shadow-brand/25"><Icon name={ item.icon } size={ 24 } /></span>
 
-            {/* Intro */}
-            <div class="bs-body-text text-pretty flex-1" set:html={ item.content } />
+            <h3 class="bs-h2">{ item.title }</h3>
 
-            {/* Cta */}
-            <button type="button" class="bs-btn inline-block self-start bs-mt-sm" onclick="demo.showModal()">
-              { item.cta }
-            </button>
+            <div class="bs-body-text bs-rich text-muted text-pretty flex-1 md:text-lg" set:html={ md(item.content) } />
+
+            <a class="bs-btn inline-block self-start bs-mt-sm" href={ bookingUrl }>{ bookingCta }</a>
 
           </figcaption>
 
@@ -88,12 +94,12 @@ const { title, services } = Astro.props
 import Swiper from "swiper"
 import 'swiper/css'
 
-const prev_btn = document.querySelector('.js-fc-btn-prev')
-const next_btn = document.querySelector('.js-fc-btn-next')
+const prevButton = document.querySelector('.js-fc-btn-prev')!
+const nextButton = document.querySelector('.js-fc-btn-next')!
 
 const swiper = new Swiper('.js-fc-swiper', {
-  slidesPerView: 1.05,
-  spaceBetween: 8,
+  slidesPerView: 1.08,
+  spaceBetween: 12,
   speed: 500,
   loop: true,
   centeredSlides: true,
@@ -111,15 +117,10 @@ const swiper = new Swiper('.js-fc-swiper', {
       spaceBetween: 64,
     },
   }
-
 })
 
-// Add event listeners to buttons
-prev_btn.addEventListener('click', () => swiper.slidePrev())
-next_btn.addEventListener('click', () => swiper.slideNext())
-
-// Trigger swiper
-swiper.init?.()
+prevButton.addEventListener('click', () => swiper.slidePrev())
+nextButton.addEventListener('click', () => swiper.slideNext())
 
 </script>
 
@@ -129,7 +130,7 @@ swiper.init?.()
 
 @keyframes show-buttons {
   to { opacity: 1; }
- }
+}
 
 @supports (animation-timeline: view()) {
   .bs-st-button-wrapper {

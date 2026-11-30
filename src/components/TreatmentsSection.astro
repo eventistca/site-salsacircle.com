@@ -1,0 +1,40 @@
+---
+
+import Icon from './Icon.astro'
+import { md } from '../lib/site'
+import type treatmentsData from '../data/treatments.json'
+
+interface Props {
+  title: string
+  treatments: typeof treatmentsData.items
+}
+
+const { title, treatments } = Astro.props
+
+---
+
+<section class="bs-container bs-mt-lg" id="treatments">
+
+  <h2 class="bs-h2 text-center md:text-left">{ title }</h2>
+
+  <div class="bs-mt-md grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+
+    { treatments.map( item =>
+
+      <article class="group p-5 md:p-8 flex flex-col gap-3 rounded-2xl bg-bs-surface-0 border border-bs-surface-3 hover:border-brand/40 hover:-translate-y-1 transition-all ease-bs-bounce duration-700">
+
+        <span class="grid place-items-center h-12 w-12 md:h-14 md:w-14 rounded-2xl bg-brand/10 text-brand group-hover:bg-brand group-hover:text-white transition-colors duration-300">
+          <Icon name={ item.icon } size={ 26 } />
+        </span>
+
+        <h3 class="font-display font-medium text-lg md:text-xl mt-1">{ item.title }</h3>
+
+        <div class="text-sm md:text-base bs-body-text bs-rich text-muted" set:html={ md(item.content) } />
+
+      </article>
+
+    )}
+
+  </div>
+
+</section>
